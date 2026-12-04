@@ -182,3 +182,80 @@ object AnalyticsServiceFingerprint : Fingerprint(
         "I",
     ),
 )
+
+/**
+ * kx1.invokeSuspend — the only code that makes the player's shopping button
+ * visible (XML default is `gone`) and attaches its click listener.
+ */
+object PlayerShoppingButtonFingerprint : Fingerprint(
+    definingClass = "Lkx1;",
+    name = "invokeSuspend",
+    returnType = "Ljava/lang/Object;",
+    parameters = listOf("Ljava/lang/Object;"),
+)
+
+/**
+ * hx1.invokeSuspend — watch-page dispatcher that scans the fluid component
+ * list for the ShoppingBanner (`FluidComponent$m`) and hands it to `oug.z`.
+ */
+object ShoppingBannerDispatchFingerprint : Fingerprint(
+    definingClass = "Lhx1;",
+    name = "invokeSuspend",
+    returnType = "Ljava/lang/Object;",
+    parameters = listOf("Ljava/lang/Object;"),
+)
+
+/**
+ * oug.z(FluidComponent$m) — populates the banner state and launches the
+ * loader/tracker coroutine for the shopping banner.
+ */
+object ShoppingBannerStateFingerprint : Fingerprint(
+    definingClass = "Loug;",
+    name = "z",
+    returnType = "V",
+    parameters = listOf("Lcom/vidio/android/fluid/watchpage/domain/FluidComponent${'$'}m;"),
+)
+
+/**
+ * lug.a — the shopping banner Composable itself (called from the fluid
+ * renderer `i5l` and its remembered lambda `kug`). Emitting nothing hides
+ * the banner — promos and ads included — on every surface.
+ */
+object ShoppingBannerComposableFingerprint : Fingerprint(
+    definingClass = "Llug;",
+    name = "a",
+    returnType = "V",
+    parameters = listOf(
+        "J",
+        "Lkotlin/jvm/functions/Function1;",
+        "Ljava/lang/String;",
+        "Lwrb;",
+        "Loug;",
+        "Landroidx/compose/runtime/c;",
+        "I",
+    ),
+)
+
+/**
+ * ppe.d() — supplies the literal "shopping-route" used by navigation guards.
+ */
+object ShoppingRouteFingerprint : Fingerprint(
+    definingClass = "Lppe;",
+    name = "d",
+    returnType = "Ljava/lang/String;",
+    parameters = listOf(),
+)
+
+/**
+ * cd7.n(Hu0, EngagementEntryPoint) — games-capsule handler that navigates
+ * to the shopping route when the entry point asks for it.
+ */
+object CapsuleShoppingRouteFingerprint : Fingerprint(
+    definingClass = "Lcd7;",
+    name = "n",
+    returnType = "V",
+    parameters = listOf(
+        "Lhu0;",
+        "Lcom/vidio/android/games/capsule/EngagementEntryPoint;",
+    ),
+)

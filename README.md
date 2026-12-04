@@ -15,6 +15,7 @@ Patch bundle [Morphe](https://morphe.software) untuk aplikasi **Vidio** (`com.vi
 | **Disable banner ads** | Memblokir load iklan banner AdMob & Ad Manager (home, side, overlay) — slot tetap kosong. |
 | **Disable native ads** | Menghentikan request iklan native di bawah player supaya tidak pernah dimuat. |
 | **Remove rating popup** | Menghilangkan bottom sheet "Rate us" yang muncul di home screen dan setelah pembayaran. |
+| **Remove Vidio Shopping** | Menyembunyikan tombol Shopping di player, banner shopping di halaman tonton (termasuk iklan/promo-nya), dan rute deep-link shopping. |
 
 Semua patch **default: aktif** dan bisa dimatikan satu per satu di Morphe (mode Expert).
 
