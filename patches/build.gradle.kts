@@ -15,7 +15,7 @@ group = "com.fyfixcom.vidio.patches"
 patches {
     about {
         name = "fyfixCOM Vidio Patches"
-        description = "Patches for Vidio (com.vidio.android): skip in-stream video ads, banner ads and native ads, remove rating popups"
+        description = "Patches for Vidio (com.vidio.android): disable analytics & tracking, skip in-stream video ads, banner ads and native ads, remove rating popups"
         source = "https://github.com/fyfixCOM/vidio-morphe-patches"
         author = "fyfixCOM"
         contact = "pashakeren100@gmail.com"
