@@ -126,8 +126,8 @@ gradle-app.setting
 # Dependency directories
 node_modules/
 
-# gradle properties, due to Github token
-/gradle.properties
+# gradle.properties IS tracked in this repo (it only holds build settings —
+# never put tokens/keys in it; tokens are passed via GITHUB_TOKEN env instead).
 
 # Ignore IDEA files
 .idea/
