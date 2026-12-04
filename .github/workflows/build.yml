@@ -32,7 +32,10 @@ jobs:
         env:
           GITHUB_ACTOR: ${{ github.repository_owner }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: ./gradlew buildAndroid --no-daemon
+        # gradle.properties caps memory for small local machines; the runner
+        # has plenty of RAM, so override the daemon JVM args for CI (D8 needs
+        # more metaspace than the sandbox-tuned default allows).
+        run: ./gradlew buildAndroid --no-daemon -Dorg.gradle.jvmargs="-Xmx2g -XX:MaxMetaspaceSize=512m"
 
       - name: Upload .mpp to release
         env:
