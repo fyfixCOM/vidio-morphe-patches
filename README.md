@@ -1,5 +1,7 @@
 # fyfixCOM Vidio Patches
 
+[![Add to Morphe](.github/assets/add-to-morphe.svg)](https://morphe.software/add-source?github=fyfixCOM/vidio-morphe-patches)
+
 Patch bundle [Morphe](https://morphe.software) untuk aplikasi **Vidio** (`com.vidio.android`) — nonton film, drama, bola & anime.
 
 > **Versi yang sudah dites:** `2611.2.14-defed03b03` (version code `3192008`, minSdk 32)
@@ -8,6 +10,7 @@ Patch bundle [Morphe](https://morphe.software) untuk aplikasi **Vidio** (`com.vi
 
 | 💊 Patch | 📜 Deskripsi |
 | --- | --- |
+| **Disable analytics & tracking** | Memutus telemetry Whisper, event Firebase Analytics, dan upload GMS measurement — data pemakaian tidak pernah keluar dari perangkat. |
 | **Disable in-stream video ads** | Melewatkan iklan pre-roll / mid-roll / live: tag iklan tidak pernah dipasang ke media item, jadi video langsung diputar. |
 | **Disable banner ads** | Memblokir load iklan banner AdMob & Ad Manager (home, side, overlay) — slot tetap kosong. |
 | **Disable native ads** | Menghentikan request iklan native di bawah player supaya tidak pernah dimuat. |
@@ -54,7 +57,7 @@ Vidio di Play Store/APKPure dibagikan sebagai **XAPK** (base + split APK), sedan
 
 ## Catatan
 
-- Patch **tidak** membuka konten premium/berlangganan — hanya iklan & popup rating yang dimatikan.
+- Patch **tidak** membuka konten premium/berlangganan — hanya iklan, popup rating & telemetri yang dimatikan.
 - Login Google kadang terpengaruh karena APK hasil patch ditandatangani dengan sertifikat berbeda dari Play Store.
 - Setiap kali Vidio rilis versi baru, fingerprint perlu dicek ulang (buka issue kalau patch gagal di versi baru).
 

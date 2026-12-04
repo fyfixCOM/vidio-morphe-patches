@@ -108,3 +108,77 @@ object MainActivityRatePromptFingerprint : Fingerprint(
         string("condition.key"),
     ),
 )
+
+/**
+ * Whisper's telemetry sink (`jbl` implements `Tracker`): every ad-scene event
+ * (`sendEvent`) and screen view (`sendScreenView`) funnels through the private
+ * helper `a(String, Map)`, which wraps the payload in a `txd` and hands it to
+ * the publisher (`tfg.e`). No-oping the two public Tracker methods keeps
+ * scene/content gating (`Api.getContentScene`, `isShowAllowed`) untouched —
+ * only tracking is cut.
+ */
+object WhisperSendEventFingerprint : Fingerprint(
+    definingClass = "Ljbl;",
+    name = "sendEvent",
+    returnType = "V",
+    parameters = listOf("Ljava/lang/String;", "Ljava/util/Map;"),
+)
+
+object WhisperSendScreenViewFingerprint : Fingerprint(
+    definingClass = "Ljbl;",
+    name = "sendScreenView",
+    returnType = "V",
+    parameters = listOf("Ljava/util/Map;"),
+)
+
+/**
+ * FirebaseAnalytics.logEvent(String, Bundle) — public API kept by R8
+ * (`public final a(String, Bundle)`), delegates to Scion `n3o.l`.
+ */
+object FirebaseLogEventFingerprint : Fingerprint(
+    definingClass = "Lcom/google/firebase/analytics/FirebaseAnalytics;",
+    name = "a",
+    returnType = "V",
+    parameters = listOf("Ljava/lang/String;", "Landroid/os/Bundle;"),
+)
+
+/**
+ * FirebaseAnalytics.setCurrentScreen — kept name, fires screen_view events.
+ */
+object FirebaseCurrentScreenFingerprint : Fingerprint(
+    definingClass = "Lcom/google/firebase/analytics/FirebaseAnalytics;",
+    name = "setCurrentScreen",
+    returnType = "V",
+    parameters = listOf(
+        "Landroid/app/Activity;",
+        "Ljava/lang/String;",
+        "Ljava/lang/String;",
+    ),
+)
+
+/**
+ * GMS measurement upload job — manifest-declared class, name kept by R8.
+ * Returning false means "no work to do", so the scheduler never starts an
+ * upload pass and no analytics batch leaves the device.
+ */
+object AnalyticsJobServiceFingerprint : Fingerprint(
+    definingClass = "Lcom/google/android/gms/measurement/AppMeasurementJobService;",
+    name = "onStartJob",
+    returnType = "Z",
+    parameters = listOf("Landroid/app/job/JobParameters;"),
+)
+
+/**
+ * GMS measurement sticky service — same story: report START_NOT_STICKY and
+ * skip the scheduling hook, so queued events are never flushed.
+ */
+object AnalyticsServiceFingerprint : Fingerprint(
+    definingClass = "Lcom/google/android/gms/measurement/AppMeasurementService;",
+    name = "onStartCommand",
+    returnType = "I",
+    parameters = listOf(
+        "Landroid/content/Intent;",
+        "I",
+        "I",
+    ),
+)
